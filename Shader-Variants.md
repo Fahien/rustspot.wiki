@@ -6,7 +6,7 @@ Indeed that part was easy and I refactored out some common code but it was not e
 
 At that point I had this idea of _include variants_. One single base shader with an `#include` directive that could be provided by multiple glsl files, as long as they start with the same prefix, would generate just as many _shaders variants_; and, here is where it explodes, multiple `#include` directives in the same base shader would generate all possible combinations of shaders you could get from the various include variants at our disposal.
 
-OK, let us have a look at a practical example. As I mentioned, we can retrieve metallic-roughness values either directly, which would be our default include option, or by sampling a texture. This means we have two include variants, aka two files starting with the same prefix, ([`metallic-roughness.glsl`](#default-metallic-roughness) and [`metallic-roughness.texture.glsl`](#texture-metallic-roughness)), and a [base shader](#base-shader) just needs the line `#include "metallic-roughness"` to generate two shader variants, one with the default include and the other with the texture option.
+OK, let us have a look at a practical example. As I mentioned, we can retrieve metallic-roughness values either directly, which would be our default include option, or by sampling a texture. This means we have two include variants, aka two files starting with the same prefix, ([`metallic-roughness.glsl`](#default-metallic-roughness) and [`metallic-roughness.texture.glsl`](#texture-metallic-roughness)), and a [base shader](#base-shader) just needs the line `#include "metallic-roughness.glsl"` to generate two shader variants, one with the default include and the other with the texture option.
 
 ## Code samples
 
