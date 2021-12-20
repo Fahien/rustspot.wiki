@@ -8,6 +8,10 @@ At that point I had this idea of _include variants_. One single base shader with
 
 OK, let us have a look at a practical example. As I mentioned, we can retrieve metallic-roughness values either directly, which would be our default include option, or by sampling a texture. This means we have two include variants, aka two files starting with the same prefix, ([`metallic-roughness.glsl`](#default-metallic-roughness) and [`metallic-roughness.texture.glsl`](#texture-metallic-roughness)), and a [base shader](#base-shader) just needs the line `#include "metallic-roughness.glsl"` to generate two shader variants, one with the default include and the other with the texture option.
 
+[![Shader Variants](image/shader-variants.png)](https://www.youtube.com/watch?v=mox9PsHPfeE)
+
+_Click on the image to play the video on YouTube_
+
 ## Code samples
 
 ### Base shader
