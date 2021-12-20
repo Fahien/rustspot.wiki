@@ -11,3 +11,17 @@ Just one blade of grass is not enough, we would like many, therefore we render t
 Now, with the Worley noise function we can calculate our _wind value_. Of course it should depend on both the position of the single blade and time. Considering that the wind should affect the shape of the blades, a good strategy is to apply a transformation to the top of the blade depending on the wind direction and the value just calculated, which means a simple rotation by an axis and an angle.
 
 [[image/grass.gif]]
+
+## Instancing
+
+A step further can be done by generalizing the way we draw instanced primitives by identifying some common properties such as:
+- instance count: how many primitives we are going to draw
+- density: how many primitives we are going to find within the unit distance
+
+Or, if we would like to draw instanced primitives at predefined position, we would need to bind an array of transform matrices. Is this something that can be done for our grass?
+
+Positions of blades can be precomputed as they would not change. Rotation of top vertices will change.
+
+So we are going to generalize instance rendering with an array of model matrices for the instances.
+
+Also look at GLTF extension for instancing: https://nicedoc.io/KhronosGroup/glTF/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md
